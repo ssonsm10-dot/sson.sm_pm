@@ -221,13 +221,10 @@ p {
   letter-spacing: -0.04em;
 }
 
-/* hover underline */
-
 .desktop-nav a::after {
   content: "";
 
   position: absolute;
-
   left: 0;
   bottom: -6px;
 
@@ -238,7 +235,6 @@ p {
 
   transform: scaleX(0);
   transform-origin: right;
-
   transition: transform 0.3s ease;
 }
 
@@ -2154,3 +2150,10 @@ html.menu-open .menu-panel {
     transition-duration: 0.01ms !important;
   }
 }
+@media(max-width:768px){.work-card[href="./html/project5.html"] .work-image img{object-fit:contain}.work-card[href="./html/project5.html"] .work-image{background:#eef2ec}}
+
+/* Live code cover remains inside the linked project card. */
+.work-image.itdam-code-thumbnail{background:#e9eee3}
+.work-image.itdam-code-thumbnail>iframe{position:absolute;inset:0;display:block;width:100%;height:100%;border:0;pointer-events:none}
+.work-image.tickaware-code-thumbnail{background:#eef3fd}
+.work-image.tickaware-code-thumbnail>iframe{position:absolute;inset:0;display:block;width:100%;height:100%;border:0;pointer-events:none}

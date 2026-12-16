@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>TickAware 유저 플로우 재설계 — SON SUNGMIN</title>
+  <meta
+    name="description"
+    content="기획과 초기 프로토타입이 완성된 상태로 의뢰받은 진드기 가피 선별 앱의 유저 플로우와 화면 구조를 다시 정의하고, 와이어프레임과 동작하는 프로토타입으로 정리한 프로젝트"
+  />
+
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/project.css" />
+  <link rel="stylesheet" href="../css/project6.css" />
+</head>
+
+<body class="project-page project-six">
+
+  <!-- =====================================================
+       HEADER
+       ===================================================== -->
+  <header class="detail-header">
+    <a class="detail-back" href="../index.html#work">
+      <span class="detail-back-arrow" aria-hidden="true">←</span>
+      <span>Back to work</span>
+    </a>
+
+    <span class="detail-index">Project 06 / 06</span>
+  </header>
+
+
+  <main>
+
+    <!-- =====================================================
+         HERO
+         ===================================================== -->
+    <section class="detail-hero">
+      <div class="detail-container">
+
+        <p class="detail-kicker">
+          User Flow · Wireframe · Prototype · 2026
+        </p>
+
+        <h1 class="detail-title">
+          TickAware
+        </h1>
+
+        <p class="detail-subtitle">
+          의뢰받은 프로토타입의 흐름을, 다시 정의하다
+        </p>
+
+        <p class="detail-lead-text">
+          진드기에 물려 생기는 딱지(가피)를 사진과 간단한 질문으로 선별해,
+          병원에 가야 할지 안내하는 앱입니다. 기획과 초기 프로토타입이
+          완성된 상태로 의뢰받아, 사용자가 거치는 흐름과 화면 구조를 다시
+          정의하고 와이어프레임과 동작하는 프로토타입으로 정리했습니다.
+          무엇을 묻고 어떻게 판정할지는 의뢰인의 기획이며, 이 페이지는
+          제가 맡은 흐름 설계와 화면 정의만 다룹니다.
+        </p>
+
+        <dl class="detail-facts">
+          <div class="detail-fact">
+            <dt>Period</dt>
+            <dd>2026.12 (약 1주)</dd>
+          </div>
+
+          <div class="detail-fact">
+            <dt>Type</dt>
+            <dd>외주 의뢰 · 유저 플로우 재설계</dd>
+          </div>
+
+          <div class="detail-fact">
+            <dt>Team</dt>
+            <dd>1인 (서비스 기획은 의뢰인이 완료한 상태로 전달)</dd>
+          </div>
+
+          <div class="detail-fact">
+            <dt>Role</dt>
+            <dd>문제 정의 · 유저 플로우 재설계 · 와이어프레임 · 프로토타입 제작</dd>
+          </div>
+
+          <div class="detail-fact">
+            <dt>Scope</dt>
+            <dd>플로우 설계부터 동작하는 프로토타입까지</dd>
+          </div>
+
+          <div class="detail-fact">
+            <dt>Tools</dt>
+            <dd>HTML · CSS · JavaScript</dd>
+          </div>
+        </dl>
+
+
+      </div>
+    </section>
+
+
+    <!-- =====================================================
+         MAIN IMAGE
+         ===================================================== -->
+    <section class="detail-visual">
+      <div class="detail-container">
+
+        <figure class="pj6-cover" aria-label="TickAware의 사진 준비, 결과, 다녀온 날짜 화면">
+          <iframe src="./tickaware-cover.html" title="TickAware 커버" tabindex="-1" loading="eager" aria-hidden="true"></iframe>
+        </figure>
+
+      </div>
+    </section>
+
+
+
+    <!-- PM 버전: 문제, 판단, 결과를 먼저 요약 -->
+    <section class="detail-section pm-brief">
+      <div class="detail-container detail-copy">
+        <div class="section-head">
+          <p class="detail-section-label"><span class="label-num">PM</span>Summary</p>
+          <h2>한눈에 보기</h2>
+        </div>
+        <div class="detail-summary">
+          <article class="summary-card">
+            <span class="summary-number">문제</span>
+            <h3>흐름이 끊기는 지점 여섯 곳</h3>
+            <p>전달받은 8장은 사진이 마지막 단계였고, 해당하지 않는 사람이 고를 답이 없었으며, 결과 화면은 세 가지 중 하나만 있었습니다.</p>
+          </article>
+          <article class="summary-card">
+            <span class="summary-number">판단</span>
+            <h3>순서와 갈림길부터 다시 정함</h3>
+            <p>사진을 첫 단계로 옮기고, 기본 경로에서 벗어나는 여덟 가지 상황마다 어디로 보낼지 정했습니다.</p>
+          </article>
+          <article class="summary-card">
+            <span class="summary-number">결과</span>
+            <h3>12개 화면과 동작하는 프로토타입</h3>
+            <p>와이어프레임으로 화면별 요소를 정의하고 코드로 구현했습니다. 사용자 테스트는 아직 하지 않아, 확인할 지표를 따로 정리했습니다.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <nav class="pj6-nav" aria-label="프로젝트 목차">
+      <a href="#ch01">프로젝트 배경</a>
+      <a href="#ch02">문제 정의</a>
+      <a href="#ch03">유저 플로우</a>
+      <a href="#ch04">와이어프레임</a>
+      <a href="#ch05">프로토타입</a>
+    </nav>
+
+    <section class="detail-section" id="ch01">
+      <div class="detail-container detail-copy">
+
+        <div class="section-head">
+          <p class="detail-section-label">
+            <span class="label-num">01</span>Brief
+          </p>
+          <h2>프로젝트 배경</h2>
+        </div>
+
+        <p>
+          의뢰인에게 서비스 기획 문서와 8장짜리 화면 프로토타입을
+          받았습니다. 무엇을 묻고 어떻게 판정할지는 이미 정해져 있어서
+          그 부분은 그대로 두고, <strong>사용자가 어떤 순서로 무엇을
+          거치는지</strong>를 다시 정의했습니다.
+        </p>
+<div class="compare-table-wrap">
+<table class="compare-table">
+<thead><tr><th scope="col">구분</th><th scope="col">그대로 둔 것 (의뢰인의 기획)</th><th scope="col">다시 정한 것 (제 작업)</th></tr></thead>
+<tbody>
+<tr><td>받는 정보</td><td>피부 사진 한 장과 질문 네 가지 (다녀온 지역, 날짜, 야외 활동, 증상)</td><td>묻는 순서, 해당하지 않는 사람을 위한 선택지</td></tr>
+<tr><td>판정</td><td>판정 방식과 결과 세 가지 (가능성 높음, 낮음, 판별 불가)</td><td>결과별 화면과 결과를 본 뒤의 다음 행동</td></tr>
+<tr><td>화면</td><td>8장짜리 프로토타입</td><td>12개 화면의 구조와 연결, 예외 경로</td></tr>
+</tbody>
+</table>
+</div>
+
+        <figure class="pj6-before">
+          <span class="pj6-tag">Before · 전달받은 화면</span>
+          <div class="detail-main-image detail-main-image--natural">
+            <img
+              src="../Image/PJ6_images/before/before_region_date.webp"
+              alt="전달받은 프로토타입의 방문 지역, 지역 검색, 방문 날짜 화면"
+            />
+          </div>
+          <figcaption class="detail-caption">
+            전달받은 프로토타입 중 방문 지역과 방문 날짜 화면
+          </figcaption>
+        </figure>
+
+        <p class="detail-note">
+          'Before'로 표시한 화면은 의뢰인에게 전달받은 프로토타입입니다.
+          서비스 이름은 작업 중 TickCare에서 TickAware로 바뀌었습니다.
+        </p>
+
+      </div>
+    </section>
+
+    <section class="detail-section" id="ch02">
+      <div class="detail-container detail-copy">
+
+        <div class="section-head">
+          <p class="detail-section-label">
+            <span class="label-num">02</span>Problem
+          </p>
+          <h2>문제 정의</h2>
+        </div>
+
+        <p>
+          전달받은 8장을 처음 쓰는 사람의 입장에서 끝까지 따라가 보고,
+          흐름이 끊기는 지점을 여섯 가지로 정리했습니다. 화면의 모양보다
+          <strong>어디에서 막히고 어디에서 길이 없는지</strong>를
+          기준으로 봤습니다.
+        </p>
+<div class="compare-table-wrap">
+<table class="compare-table">
+<thead><tr><th scope="col">발견한 문제</th><th scope="col">사용자에게 생기는 일</th><th scope="col">대응</th></tr></thead>
+<tbody>
+<tr><td>사진이 마지막 단계</td><td>질문 네 개에 모두 답한 뒤 사진에서 막히면 앞의 입력이 허사가 됩니다. 사진은 가장 실패하기 쉬운 단계입니다.</td><td>사진을 첫 단계로 이동</td></tr>
+<tr><td>해당하지 않는 사람의 답이 없음</td><td>야외에 다녀온 적이 없거나 사진을 찍기 어려운 사람은 고를 답이 없어 멈춥니다.</td><td>"해당 없음" 선택지와 건너뛰는 경로 추가</td></tr>
+<tr><td>결과 화면이 한 가지</td><td>기획 문서의 판정은 세 가지인데 화면은 '가능성 높음'만 있어, 나머지 두 경우에 무엇을 보여줄지 정해져 있지 않았습니다.</td><td>결과 세 가지와 결과별 다음 행동 정의</td></tr>
+<tr><td>화면에 질문이 없음</td><td>"방문 지역", "야외 활동" 같은 이름만 있어 무엇을 왜 묻는지 짐작해야 합니다.</td><td>화면마다 질문형 제목과 진행 표시</td></tr>
+<tr><td>상세 메뉴가 숨어 있음</td><td>결과 화면을 위로 밀어야 상세 메뉴가 나와, 동작을 모르면 찾을 수 없습니다.</td><td>결과 아래에 메뉴를 펼쳐 둠</td></tr>
+<tr><td>입력을 고칠 수 없음</td><td>기록 화면은 보기만 가능해, 하나를 잘못 입력하면 처음부터 다시 해야 합니다.</td><td>항목별 수정 후 결과 재계산</td></tr>
+</tbody>
+</table>
+</div>
+
+      </div>
+    </section>
+
+    <section class="detail-section" id="ch03">
+      <div class="detail-container detail-copy">
+
+        <div class="section-head">
+          <p class="detail-section-label">
+            <span class="label-num">03</span>User Flow
+          </p>
+          <h2>유저 플로우</h2>
+        </div>
+
+        <p>
+          문제 여섯 가지 중 네 가지가 화면 하나의 문제가 아니라 화면
+          사이의 연결 문제였습니다. 그래서 화면을 그리기 전에 순서와
+          갈림길부터 정했습니다.
+        </p>
+
+        <div class="subsection">
+          <div class="subsection-head">
+            <span class="subsection-number">001</span>
+            <h3>순서: 사진을 맨 앞으로</h3>
+          </div>
+
+          <p>
+            가장 크게 바꾼 것은 순서입니다. 마지막 단계였던 사진을 맨
+            앞으로 옮겼습니다.
+          </p>
+          <div class="flow-compare">
+          <div class="flow-track flow-track--before">
+            <div class="flow-label">
+              기존 순서
+              <span class="flow-meta">질문 4개 뒤에 사진</span>
+            </div>
+
+            <div class="flow">
+              <span class="flow-step">방문 지역</span>
+              <span class="flow-arrow" aria-hidden="true">→</span>
+              <span class="flow-step">방문 날짜</span>
+              <span class="flow-arrow" aria-hidden="true">→</span>
+              <span class="flow-step">야외 활동</span>
+              <span class="flow-arrow" aria-hidden="true">→</span>
+              <span class="flow-step">증상</span>
+              <span class="flow-arrow" aria-hidden="true">→</span>
+              <span class="flow-step">사진</span>
+            </div>
+          </div>
+
+          <div class="flow-track flow-track--after">
+            <div class="flow-label">
+              바꾼 순서
+              <span class="flow-meta">사진 먼저, 질문은 그다음</span>
+            </div>
+
+            <div class="flow">
+              <span class="flow-step">사진</span>
+              <span class="flow-arrow" aria-hidden="true">→</span>
+              <span class="flow-step">다녀온 곳</span>
+              <span class="flow-arrow" aria-hidden="true">→</span>
+              <span class="flow-step">다녀온 날짜</span>
+              <span class="flow-arrow" aria-hidden="true">→</span>
+              <span class="flow-step">야외 활동</span>
+              <span class="flow-arrow" aria-hidden="true">→</span>
+              <span class="flow-step">증상</span>
+            </div>
+          </div>
+        </div>
+
+        
+        </div>
+
+        <div class="subsection">
+          <div class="subsection-head">
+            <span class="subsection-number">002</span>
+            <h3>결정과 근거</h3>
+          </div>
+<div class="compare-table-wrap">
+<table class="compare-table">
+<thead><tr><th scope="col">결정</th><th scope="col">근거</th><th scope="col">감수한 것과 보완</th></tr></thead>
+<tbody>
+<tr><td>사진을 첫 단계로</td><td>이 앱을 여는 사람은 딱지가 걱정되어 들어오는데 기존의 첫 질문은 지역이었습니다. 또 가장 실패하기 쉬운 단계를 앞에 두면, 실패해도 잃는 입력이 없습니다.</td><td>쉬운 질문부터 시작하면 첫 단계에서 떠나는 사람이 적다는 장점은 내려놓았습니다. 촬영 전 안내 화면과 "사진 없이 계속하기"로 보완했습니다.</td></tr>
+<tr><td>질문마다 화면 하나, 진행 표시 5칸</td><td>얼마나 남았는지 보여야 끝까지 갑니다. 화면마다 답할 것이 하나면 무엇을 해야 할지 헷갈리지 않습니다.</td><td>화면 수가 8장에서 12개로 늘었습니다. 대신 답에 따라 필요 없는 화면은 건너뜁니다.</td></tr>
+<tr><td>답에 따라 경로를 나눔</td><td>야외에 다녀오지 않은 사람에게 날짜와 활동을 묻는 것은 의미가 없습니다.</td><td>갈림길이 생겨 흐름이 복잡해집니다. 모든 갈림길이 다시 증상 단계에서 만나도록 해 결과로 가는 길은 하나로 유지했습니다.</td></tr>
+<tr><td>결과마다 다음 행동을 다르게</td><td>결과를 본 사람이 할 일은 서로 다릅니다. 높으면 병원, 낮으면 관찰, 판별 불가면 사진을 다시 찍는 것입니다.</td><td>결과 화면을 세 벌 정의해야 합니다. 구성은 같게 두고 문장과 가장 큰 버튼만 바꿨습니다.</td></tr>
+<tr><td>결과에서 입력으로 돌아가 고치기</td><td>하나를 잘못 입력했다고 처음부터 다시 하게 할 수는 없습니다.</td><td>수정 중에는 버튼 이름을 "수정 완료"로 바꿔, 누르면 원래 화면으로 돌아간다는 것을 알립니다.</td></tr>
+</tbody>
+</table>
+</div>
+
+        </div>
+
+        <div class="subsection">
+          <div class="subsection-head">
+            <span class="subsection-number">003</span>
+            <h3>갈림길과 예외 처리</h3>
+          </div>
+
+          <p>
+            기본 경로만 그리면 거기서 벗어난 사람은 길을 잃습니다.
+            기본 경로에서 벗어나는 경우를 먼저 적고, 각각 어디로
+            보낼지 정했습니다.
+          </p>
+<div class="compare-table-wrap">
+<table class="compare-table">
+<thead><tr><th scope="col">상황</th><th scope="col">처리</th><th scope="col">이유</th></tr></thead>
+<tbody>
+<tr><td>사진을 찍기 어렵다</td><td>"사진 없이 계속하기"로 질문 단계 진행. 결과는 '판별 불가'를 기본으로 안내</td><td>딱지가 찍기 어려운 부위에 있어도 질문에는 답할 수 있어야 합니다.</td></tr>
+<tr><td>사진이 흐리거나 어둡다</td><td>사진 확인 화면에서 "다시 찍기"를 가장 큰 버튼으로 제시. 그대로 계속하는 것도 가능</td><td>질문에 다 답한 뒤가 아니라 찍은 직후에 알려야 다시 찍기 쉽습니다.</td></tr>
+<tr><td>야외에 다녀온 적이 없다</td><td>날짜와 야외 활동 질문을 건너뛰고 증상 질문으로 이동</td><td>해당 없는 질문에 억지로 답하게 하지 않습니다.</td></tr>
+<tr><td>증상이 없다</td><td>증상 시작일 질문을 보여주지 않음</td><td>앞의 답으로 필요 없어진 질문은 묻지 않습니다.</td></tr>
+<tr><td>결과가 판별 불가다</td><td>"사진 다시 찍기"로 사진만 다시 받고, 질문 답은 유지한 채 다시 분석</td><td>판별 불가가 막다른 길이 되지 않게 합니다.</td></tr>
+<tr><td>입력을 잘못했다</td><td>'입력한 내용'에서 해당 항목만 수정하면 결과를 다시 계산</td><td>처음부터 다시 하는 비용을 없앱니다.</td></tr>
+<tr><td>며칠 뒤 딱지 모양이 변했다</td><td>'경과 보기'에서 새 사진을 추가해 이전 결과와 비교</td><td>딱지는 며칠에 걸쳐 변하기 때문에 한 번의 결과로 끝나지 않습니다.</td></tr>
+<tr><td>열이 심하거나 의식이 흐리다</td><td>'가능성 높음' 결과와 서비스 안내에 119·응급실 안내를 고정</td><td>앱의 결과를 기다리면 안 되는 경우를 먼저 알립니다.</td></tr>
+</tbody>
+</table>
+</div>
+
+        </div>
+
+        <div class="subsection">
+          <div class="subsection-head">
+            <span class="subsection-number">004</span>
+            <h3>전체 플로우</h3>
+          </div>
+
+          <p>
+            위의 결정을 한 장에 모은 그림입니다. 실선은 기본 진행,
+            점선은 선택 경로와 되돌아가는 길입니다. 카드 안의 화면은
+            프로토타입을 그대로 불러온 것입니다.
+          </p>
+          <figure class="pj6-flow">
+          <div class="pj6-flow-frame">
+            <iframe
+              src="../Image/PJ6_images/prototype/flow.html?plain=1"
+              title="TickAware 유저 플로우"
+              loading="lazy"
+            ></iframe>
+          </div>
+          <figcaption class="detail-caption">
+            TickAware 유저 플로우 ·
+            <a href="../Image/PJ6_images/prototype/flow.html?plain=1" target="_blank" rel="noopener">새 창에서 크게 보기</a>
+          </figcaption>
+        </figure>
+        </div>
+
+        <div class="subsection">
+          <div class="subsection-head">
+            <span class="subsection-number">005</span>
+            <h3>검증 계획</h3>
+          </div>
+
+          <p>
+            이 흐름은 사용자 테스트로 확인한 것이 아니라 제 판단입니다.
+            출시 후 확인한다면 아래 지표부터 보겠습니다.
+          </p>
+<div class="compare-table-wrap">
+<table class="compare-table">
+<thead><tr><th scope="col">확인할 것</th><th scope="col">볼 지표</th></tr></thead>
+<tbody>
+<tr><td>사진을 앞에 둔 순서가 이탈을 늘리지 않는가</td><td>사진 단계 이탈률, 전체 완료율 (기존 순서와 비교)</td></tr>
+<tr><td>촬영 전 안내가 재촬영을 줄이는가</td><td>사진 확인 화면에서 "다시 찍기"를 누른 비율</td></tr>
+<tr><td>판별 불가가 막다른 길이 되지 않는가</td><td>판별 불가 결과에서 사진을 다시 찍은 비율</td></tr>
+<tr><td>'가능성 높음'이 행동으로 이어지는가</td><td>결과 화면에서 "가까운 의원 찾기"를 누른 비율</td></tr>
+</tbody>
+</table>
+</div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <section class="detail-section" id="ch04">
+      <div class="detail-container detail-copy">
+
+        <div class="section-head">
+          <p class="detail-section-label">
+            <span class="label-num">04</span>Wireframe
+          </p>
+          <h2>와이어프레임과 화면 정의</h2>
+        </div>
+
+        <p>
+          흐름을 정한 뒤, 화면마다 <strong>무엇이 있어야 하고 각 요소가
+          어떻게 동작하는지</strong>를 정의했습니다. 12개 화면 중 갈림길이
+          있거나 상태에 따라 바뀌는 다섯 개를 골랐습니다.
+        </p>
+        <p class="detail-note">
+          아래 와이어프레임은 완성한 프로토타입에서 색과 사진을 덜어내고
+          구조만 남긴 것입니다. 색과 이미지가 들어간 화면은 아래
+          프로토타입에서 볼 수 있습니다.
+        </p>
+
+        <div class="subsection">
+          <div class="subsection-head">
+            <span class="subsection-number">001</span>
+            <h3>사진 준비</h3>
+          </div>
+<div class="pm6-spec">
+<div class="pm6-wirebox"><div class="pm6-wire"><div class="pj6-phone"><iframe src="../Image/PJ6_images/prototype/index.html?embed=1&amp;bar=1&amp;wire=1#photo-guide" title="사진 준비 와이어프레임" tabindex="-1" loading="lazy"></iframe></div><span class="pm6-pin" style="--y:104" aria-hidden="true">1</span><span class="pm6-pin" style="--y:300" aria-hidden="true">2</span><span class="pm6-pin" style="--y:678" aria-hidden="true">3</span><span class="pm6-pin" style="--y:793" aria-hidden="true">4</span></div></div>
+<div class="compare-table-wrap">
+<table class="compare-table pm6-spec-table">
+<thead><tr><th scope="col"></th><th scope="col">요소</th><th scope="col">정의</th></tr></thead>
+<tbody>
+<tr><td><span class="pm6-num">1</span></td><td>진행 표시</td><td>5단계 중 현재 위치. 사진이 1단계입니다.</td></tr>
+<tr><td><span class="pm6-num">2</span></td><td>촬영 안내</td><td>잘 찍힌 예시와 조건(밝기, 거리, 주변 피부 포함)을 찍기 전에 보여줍니다. 목적은 재촬영을 줄이는 것입니다.</td></tr>
+<tr><td><span class="pm6-num">3</span></td><td>촬영 · 앨범</td><td>가장 큰 버튼 두 개. 새로 찍거나 이미 찍어둔 사진을 고릅니다. 고르면 사진 확인 화면으로 갑니다.</td></tr>
+<tr><td><span class="pm6-num">4</span></td><td>사진 없이 계속하기</td><td>예외 경로. 누르면 사진 없이 질문 단계로 가고, 결과는 '판별 불가'를 기본으로 안내합니다. 기본 경로가 아니어서 글자 버튼으로 낮췄습니다.</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+
+        </div>
+
+        <div class="subsection">
+          <div class="subsection-head">
+            <span class="subsection-number">002</span>
+            <h3>사진 확인</h3>
+          </div>
+<div class="pm6-spec">
+<div class="pm6-wirebox"><div class="pm6-wire"><div class="pj6-phone"><iframe src="../Image/PJ6_images/prototype/index.html?embed=1&amp;bar=1&amp;wire=1#photo-check" title="사진 확인 와이어프레임" tabindex="-1" loading="lazy"></iframe></div><span class="pm6-pin" style="--y:178" aria-hidden="true">1</span><span class="pm6-pin" style="--y:300" aria-hidden="true">2</span><span class="pm6-pin" style="--y:547" aria-hidden="true">3</span><span class="pm6-pin" style="--y:723" aria-hidden="true">4</span></div></div>
+<div class="compare-table-wrap">
+<table class="compare-table pm6-spec-table">
+<thead><tr><th scope="col"></th><th scope="col">요소</th><th scope="col">정의</th></tr></thead>
+<tbody>
+<tr><td><span class="pm6-num">1</span></td><td>확인 결과</td><td>밝기와 선명도를 확인한 결과를 제목으로 말합니다. 좋으면 "잘 찍혔어요", 나쁘면 "다시 찍는 게 좋겠어요"로 바뀝니다.</td></tr>
+<tr><td><span class="pm6-num">2</span></td><td>찍은 사진</td><td>방금 고른 사진을 크게 보여줘 딱지가 가운데 있는지 직접 확인하게 합니다.</td></tr>
+<tr><td><span class="pm6-num">3</span></td><td>확인 항목</td><td>밝기와 선명도를 항목별로 표시. 문제가 있는 항목만 강조합니다.</td></tr>
+<tr><td><span class="pm6-num">4</span></td><td>버튼 순서</td><td>품질이 좋으면 "이 사진으로 계속하기"가 가장 큰 버튼입니다. 나쁘면 "다시 찍기"가 가장 큰 버튼이 되고, 계속하기는 글자 버튼으로 내려갑니다.</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+
+        </div>
+
+        <div class="subsection">
+          <div class="subsection-head">
+            <span class="subsection-number">003</span>
+            <h3>다녀온 곳</h3>
+          </div>
+<div class="pm6-spec">
+<div class="pm6-wirebox"><div class="pm6-wire"><div class="pj6-phone"><iframe src="../Image/PJ6_images/prototype/index.html?embed=1&amp;bar=1&amp;wire=1#region" title="다녀온 곳 와이어프레임" tabindex="-1" loading="lazy"></iframe></div><span class="pm6-pin" style="--y:178" aria-hidden="true">1</span><span class="pm6-pin" style="--y:312" aria-hidden="true">2</span><span class="pm6-pin" style="--y:362" aria-hidden="true">3</span><span class="pm6-pin" style="--y:669" aria-hidden="true">4</span><span class="pm6-pin" style="--y:785" aria-hidden="true">5</span></div></div>
+<div class="compare-table-wrap">
+<table class="compare-table pm6-spec-table">
+<thead><tr><th scope="col"></th><th scope="col">요소</th><th scope="col">정의</th></tr></thead>
+<tbody>
+<tr><td><span class="pm6-num">1</span></td><td>질문형 제목</td><td>"최근 3주 안에 어디를 다녀오셨나요?" 기간을 제목에 넣어 무엇을 묻는지 한 번에 알립니다.</td></tr>
+<tr><td><span class="pm6-num">2</span></td><td>검색</td><td>시·군·구 이름으로 검색. 입력하는 대로 목록이 좁혀집니다.</td></tr>
+<tr><td><span class="pm6-num">3</span></td><td>지역 목록</td><td>하나만 선택. 다시 누르면 선택이 풀립니다.</td></tr>
+<tr><td><span class="pm6-num">4</span></td><td>야외에 다녀온 적이 없어요</td><td>갈림길. 고르면 날짜와 야외 활동 질문을 건너뛰고 증상 질문으로 갑니다.</td></tr>
+<tr><td><span class="pm6-num">5</span></td><td>다음</td><td>지역이나 "다녀온 적 없음" 중 하나를 고르기 전에는 누를 수 없습니다.</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+
+        </div>
+
+        <div class="subsection">
+          <div class="subsection-head">
+            <span class="subsection-number">004</span>
+            <h3>결과</h3>
+          </div>
+<div class="pm6-spec">
+<div class="pm6-wirebox"><div class="pm6-wire"><div class="pj6-phone"><iframe src="../Image/PJ6_images/prototype/index.html?embed=1&amp;bar=1&amp;wire=1#result-high" title="결과 와이어프레임" tabindex="-1" loading="lazy"></iframe></div><span class="pm6-pin" style="--y:148" aria-hidden="true">1</span><span class="pm6-pin" style="--y:254" aria-hidden="true">2</span><span class="pm6-pin" style="--y:599" aria-hidden="true">3</span><span class="pm6-pin" style="--y:740" aria-hidden="true">4</span></div></div>
+<div class="compare-table-wrap">
+<table class="compare-table pm6-spec-table">
+<thead><tr><th scope="col"></th><th scope="col">요소</th><th scope="col">정의</th></tr></thead>
+<tbody>
+<tr><td><span class="pm6-num">1</span></td><td>결과 요약</td><td>결과 세 가지 중 하나를 숫자와 한 문장으로 말합니다. 판별 불가는 숫자 없이 "지금 정보로는 판단하기 어려워요"가 이 자리에 옵니다.</td></tr>
+<tr><td><span class="pm6-num">2</span></td><td>사진</td><td>찍은 사진. '가능성 높음'일 때는 판단에 쓰인 부분을 사진 위에 표시합니다.</td></tr>
+<tr><td><span class="pm6-num">3</span></td><td>판단 근거</td><td>사진, 다녀온 곳, 증상을 한 줄씩. 결과를 받아들이고 병원에서 설명할 때 쓸 수 있게 합니다.</td></tr>
+<tr><td><span class="pm6-num">4</span></td><td>가장 큰 버튼</td><td>결과에 따라 바뀝니다. 아래 표에 정리했습니다.</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+
+          <p>
+            결과 화면은 세 가지 모두 같은 구성이고, 문장과 가장 큰 버튼만
+            다릅니다.
+          </p>
+<div class="compare-table-wrap">
+<table class="compare-table">
+<thead><tr><th scope="col">결과</th><th scope="col">화면이 전하는 말</th><th scope="col">가장 큰 버튼</th><th scope="col">함께 두는 것</th></tr></thead>
+<tbody>
+<tr><td>가능성 높음</td><td>가까운 병원에서 진료를 받고, 진드기에 물렸을 수 있다고 말하라고 안내</td><td>가까운 의원 찾기</td><td>119·응급실 안내, 경과 보기</td></tr>
+<tr><td>가능성 낮음</td><td>낮지만, 증상이 나타날 수 있는 기간이 끝나는 날짜까지 지켜보라고 안내</td><td>처음으로 돌아가기</td><td>가까운 의원 찾기, 경과 보기</td></tr>
+<tr><td>판별 불가</td><td>판단하지 못한 이유(사진 없음, 흐림, 모양 불분명)를 말하고, 증상이 있으면 진료를 권함</td><td>사진 다시 찍기</td><td>가까운 의원 찾기</td></tr>
+</tbody>
+</table>
+</div>
+
+        </div>
+
+        <div class="subsection">
+          <div class="subsection-head">
+            <span class="subsection-number">005</span>
+            <h3>경과 보기 (추가한 화면)</h3>
+          </div>
+<div class="pm6-spec">
+<div class="pm6-wirebox"><div class="pm6-wire"><div class="pj6-phone"><iframe src="../Image/PJ6_images/prototype/index.html?embed=1&amp;bar=1&amp;wire=1#progress" title="경과 보기 와이어프레임" tabindex="-1" loading="lazy"></iframe></div><span class="pm6-pin" style="--y:132" aria-hidden="true">1</span><span class="pm6-pin" style="--y:257" aria-hidden="true">2</span><span class="pm6-pin" style="--y:557" aria-hidden="true">3</span><span class="pm6-pin" style="--y:785" aria-hidden="true">4</span></div></div>
+<div class="compare-table-wrap">
+<table class="compare-table pm6-spec-table">
+<thead><tr><th scope="col"></th><th scope="col">요소</th><th scope="col">정의</th></tr></thead>
+<tbody>
+<tr><td><span class="pm6-num">1</span></td><td>변화 요약</td><td>"6일 동안 46%p 올랐어요"처럼 변화량을 문장으로 먼저 말합니다. 그래프를 읽지 않아도 나빠지고 있는지 알 수 있습니다.</td></tr>
+<tr><td><span class="pm6-num">2</span></td><td>그래프</td><td>사진을 찍은 날짜별 확률. 세로축을 0~100%로 고정해, 낮은 확률의 작은 변화가 크게 보이지 않게 합니다.</td></tr>
+<tr><td><span class="pm6-num">3</span></td><td>사진 기록</td><td>그래프의 점마다 날짜, 사진, 상태 한 줄, 확률, 직전 대비 변화를 보여줍니다. 최신순입니다.</td></tr>
+<tr><td><span class="pm6-num">4</span></td><td>새 사진 추가하기</td><td>사진 준비 화면으로 가서 새 사진을 받고, 질문 답은 유지한 채 다시 분석합니다.</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+
+          <p class="detail-caption">전달받은 8장에는 없던 화면입니다. 날짜와 확률은 화면 구성을 보여주기 위한 예시 값입니다.</p>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =====================================================
+         05 / PROTOTYPE
+         ===================================================== -->
+    <section class="detail-section" id="ch05">
+      <div class="detail-container detail-copy">
+
+        <div class="section-head">
+          <p class="detail-section-label">
+            <span class="label-num">05</span>Prototype
+          </p>
+
+          <h2>프로토타입</h2>
+        </div>
+
+        <p>
+          정의한 흐름이 실제로 자연스러운지 확인하려고 화면을 HTML, CSS,
+          JavaScript로 만들었습니다. 사진 고르기와 품질 확인, 질문 입력,
+          입력 내용 수정과 결과 재계산이 동작합니다.
+        </p>
+
+        <figure class="pj6-proto">
+
+          <div class="pj6-proto-menu">
+            <span class="pj6-proto-label">화면 둘러보기</span>
+            <button type="button" class="is-on" data-screen="start"><i>01</i>시작</button>
+            <button type="button" data-screen="photo-guide"><i>02</i>사진 준비</button>
+            <button type="button" data-screen="region"><i>03</i>다녀온 곳</button>
+            <button type="button" data-screen="date"><i>04</i>다녀온 날짜</button>
+            <button type="button" data-screen="symptom"><i>05</i>증상</button>
+            <button type="button" data-screen="result-high"><i>06</i>결과</button>
+            <button type="button" data-screen="detail-record"><i>07</i>입력한 내용</button>
+            <button type="button" data-screen="progress"><i>08</i>경과 보기</button>
+            <button type="button" data-screen="clinic"><i>09</i>가까운 의원</button>
+          </div>
+
+          <div class="pj6-proto-device">
+            <iframe
+              id="pj6-proto-frame"
+              src="../Image/PJ6_images/prototype/index.html?bar=1#start"
+              title="TickAware 프로토타입"
+              loading="lazy"
+            ></iframe>
+          </div>
+
+          <div class="pj6-proto-note">
+            <span class="pj6-proto-label">사용 방법</span>
+            <p>
+              화면 안의 버튼을 직접 눌러 진행할 수 있습니다. 왼쪽 목록을
+              누르면 예시 값이 채워진 채로 그 화면으로 이동합니다.
+            </p>
+            <p class="is-muted">
+              사진 판단 결과와 히트맵, 의원 이름과 지도는 예시입니다. 분석
+              모델과 지도는 연결되어 있지 않습니다.
+            </p>
+          </div>
+
+        </figure>
+
+      </div>
+    </section>
+
+
+    <!-- =====================================================
+         NEXT PROJECT
+         ===================================================== -->
+    <section class="next-project">
+      <div class="detail-container">
+
+        <p class="next-project-label">Back to the beginning</p>
+
+        <a class="next-project-link" href="./project1.html">
+          <div>
+            <h2>1,200명 학원의 종이 명단을 옮긴 운영 앱</h2>
+            <p class="next-project-sub">Project 01</p>
+          </div>
+          <span class="next-arrow" aria-hidden="true">↗</span>
+        </a>
+
+      </div>
+    </section>
+
+  </main>
+
+
+  <footer class="detail-footer">
+    <div class="detail-container">
+      <span>© 2026 SON SUNGMIN</span>
+      <a href="../index.html#work">Back to all projects</a>
+    </div>
+  </footer>
+
+  <script src="../JS/project6.js"></script>
+  <script src="../JS/main.js"></script>
+</body>
+</html>
